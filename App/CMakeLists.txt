@@ -1,13 +1,28 @@
-cmake_minimum_required(VERSION 3.7.0)
+add_library(App STATIC)
 
-target_sources(${CMAKE_PROJECT_NAME}.elf PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/ScreenMgr/ScreenMgr.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/SupervisorTask/SupervisorTask.c
+target_sources(App
+    PRIVATE
+        main.c
+        ScreenMgr/ScreenMgr.c
+        SupervisorTask/SupervisorTask.c
 )
 
-target_include_directories(${CMAKE_PROJECT_NAME}.elf PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/ScreenMgr
-    ${CMAKE_CURRENT_SOURCE_DIR}/SupervisorTask
+target_include_directories(App
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/ScreenMgr
+        ${CMAKE_CURRENT_SOURCE_DIR}/SupervisorTask
+)
+
+target_link_libraries(App
+    PUBLIC
+        Display
+        Fs
+        Gui
+        Rtos
+        PortFs
+        PortDisplay
+        Bsp
+        ImgSrc
+        Hal
 )

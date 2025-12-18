@@ -1,11 +1,16 @@
-cmake_minimum_required(VERSION 3.7.0)
+add_library(ImgSrc STATIC)
 
-target_sources(${CMAKE_PROJECT_NAME}.elf
-    PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/ZsyIcon.c
+target_sources(ImgSrc
+    PRIVATE
+        ZsyIcon.c
 )
 
-target_include_directories(${CMAKE_PROJECT_NAME}.elf
+target_include_directories(ImgSrc
     PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+target_link_libraries(ImgSrc
+    PRIVATE
+        Gui
 )

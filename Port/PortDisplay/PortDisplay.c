@@ -159,8 +159,9 @@ void portDisplayInit(void)
     /*
      * Display test to get default display settings. Uncoment code below in case of start using new display
      */
-    // displayDefaultStatenTest(false, false, false);
-    // while(1){};
+    //displayDefaultStatenTest(false, false, false);
+    //while(1){};
+    
     displaySetDefaultState((DisplayDefaultState){.isVertical = false, .isBgr = false});
     displaySetConfig((DisplayConfig){.orientation = DISPLAY_ORIENTATION_HORIZONTAL,
                                      .xOrder = true,

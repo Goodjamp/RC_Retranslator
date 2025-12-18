@@ -13,28 +13,62 @@ Project
  |
  +--Middleware
  |   |
- |   +---MiddlewareDisplay
+ |   +---Display
  |   |    |
  |   |    +---Display.c
  |   |    |
- |   |    +---MiddlewareDisplay.h
+ |   |    +---Display.h
+ |   |
+ |   +---Fs
+ |   |    |
+ |   |    +---Fs.c
+ |   |    |
+ |   |    +---Fs.h
+ |   |
+ |   +---Gui
+ |   |    |
+ |   |    +---Gui.c
+ |   |    |
+ |   |    +---Gui.h
  |   |
  |   |
- |   +---RTOS
+ |   +---Rtos
  |       |
- |       +---RTOS src
+ |       +---RTOS src (FreeRTOS for today)
  |
  +--BSP
  |   |
+ |   +---Bsp|Debug
+ |   |    |
+ |   |    +---Debug.c
+ |   |    |
+ |   |    +---Debug.h
+ |   |
  |   +---BspGpio
+ |   |    |
+ |   |    +---BspGpio.c
+ |   |    |
+ |   |    +---BspGpio.h
+ |   |
+ |   +---BspNvm
+ |   |    |
+ |   |    +---BspNvm.c
+ |   |    |
+ |   |    +---BspNvm.h
+ |   |
+ |   +---BspServices
+ |   |    |
+ |   |    +---BspServices.c
+ |   |    |
+ |   |    +---BspServices.h
  |   |
  |   +---BspSpiDisplayIli9341
+ |   |    |
+ |   |    +---BspSpiDisplayIli9341.c
+ |   |    |
+ |   |    +---BspSpiDisplayIli9341.h
  |   |
- |   +---BspDebugServices
- |   |
- |   +---Services
- |   |
- |   +---BSP.h
+ |   +---BSP.h  // General BSP definition like a ports, pins, tims and so on
  |
  +---PortBsp   (Implement bridge between various Project levels, for example:
  |   |          - BspSpiDisplayIli9341 -> MiddlewareDisplay

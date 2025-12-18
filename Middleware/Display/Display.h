@@ -4,23 +4,28 @@
 #include <stdint.h>
 
 /*
- * The original ILI9341 LCD controller has strong documentation that describes the default display configuration and the default orientation.
- * According to the datasheet, the default orientation is vertical (portrait): the short side (240 px) is the X-axis, and the long side (320 px) is the Y-axis.
- * The display orientation can be changed by writing to the MADCTL register (Memory Access Control), specifically by setting bit MV.
+ * The original ILI9341 LCD controller has strong documentation that describes the default display configuration
+ * and the default orientation. According to the datasheet, the default orientation is vertical (portrait):
+ * the short side (240 px) is the X-axis, and the long side (320 px) is the Y-axis.
+ * The display orientation can be changed by writing to the MADCTL register (Memory Access Control), specifically
+ * by setting bit MV.
  * When MV = 1:
  * - Register 0x2A (COLUMN address) becomes PAGE address
  * - Register 0x2B (PAGE address) becomes COLUMN address
  * (i.e., X and Y axes are swapped)
  *
- * However, many ILI9341 clones exist. Nobody guarantees that the default register values or the power-on orientation are identical
- * to the original Ilitek ILI9341.
- * The test, described below do not covered all possible display samples based on clone of Ilitek ILI9341. If display behaviour different of target
- * user need tune tests and library.
+ * However, many ILI9341 clones exist. Nobody guarantees that the default register values or the power-on orientation
+ * are identical to the original Ilitek ILI9341.
+ * The test, described below do not covered all possible display samples based on clone of Ilitek ILI9341. If display
+ * behaviour different of target user need tune tests and library.
+ * Based on the test results, the default display configuration should be set using the function displaySetDefaultState().
  *
- * Test description: invoke the function
- * displayDefaultOrientationTest(false, false, false)
+ * Test description:
+ * 1 - Call the function displayDefaultOrientationTest() with the following arguments:
+ *     displayDefaultOrientationTest(false, false, false);
  *
- * The possible results
+ * 2 - Analyze the images shown on the display. Possible images and settings
+ *     are described below.
  *
  * +-----------+
  * | -         |
@@ -29,15 +34,30 @@
  * |           |
  * |           |
  * +-----------+
- * Default state configuration: displaySetDefaultState((DisplayDefaultState){.isVertical = false, .isBgr = false});
- *
+ * Default configuration: displaySetDefaultState((DisplayDefaultState){.isVertical = true, .isBgr = false});
  *
  * +------------------+
  * | -                |
  * | --               |
  * |                  |
  * +------------------+
- * Default state configuration: displaySetDefaultState((DisplayDefaultState){.isVertical = true, .isBgr = false});
+ * Default configuration: displaySetDefaultState((DisplayDefaultState){.isVertical = false, .isBgr = false});
+ * 
+ * This test is also used to determine the default color order:
+ * RGB (R-G-B) or BGR (B-G-R).
+ *
+ * If the short line color is:
+ * - blue, the isBgr setting must be set as follows:
+ *     displaySetDefaultState((DisplayDefaultState){
+ *         .isVertical = false,
+ *         .isBgr = true // <----
+ *     });
+ *
+ * - red, the isBgr setting must be set as follows:
+ *     displaySetDefaultState((DisplayDefaultState){
+ *         .isVertical = false,
+ *         .isBgr = false // <----
+ *     });
  */
 
 typedef enum {

@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include "PortDisplay.h"
 #include "Gui.h"
 #include "ImgSrc.h"
@@ -8,6 +9,7 @@
 
 #include "stm32g4xx_ll_spi.h"
 #include "BspSpiDispIli9341.h"
+
 
 
 uint32_t  start_time;
@@ -53,17 +55,18 @@ GuiColor888  console_colors[16] =
   [14] = {255, 255,   0},
   [15] = {255, 255, 255},
 };
- 
 
 void screenMgrInit(void)
 {
     portDisplayInit();
 
-    guiDrawLine((GuiColor888){0U, 64U , 0U}, 320U, 160U, 160U, 0U, 240U);
-/*
-    //guiDrawLine((GuiColor888){255U, 255U , 255U}, 320U, 160U, 160U, 0U, 240U);
-    guiDrawLine((GuiColor888){0U, 0U , 255U}, 320U, 160U, 160U, 0U, 10U);
+    guiDrawLine((GuiColor888){255U, 255U, 255U}, 240U, 0, 320U, 120U, 120U);
 
+    guiDrawLine((GuiColor888){255U, 0U , 0U}, 50U, 0, 320U, 60U, 60U);
+    guiDrawLine((GuiColor888){0U, 255U , 0U}, 50U, 0U, 320U, 120U, 120U);
+
+
+/*
     GuiImg img;
     imgSrcZsyIcon(&img);
     guiAddImage(&img, (320-img.w)/2, (240-img.h)/2);
