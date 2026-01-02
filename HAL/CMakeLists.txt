@@ -28,6 +28,7 @@ target_sources(Hal
     STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_utils.c
     startup_stm32g431xx.s
     CMSIS/Device/ST/STM32G4xx/Source/Templates/system_stm32g4xx.c
+    Stm32Nvm/Stm32Nvm.c
 )
 
 target_include_directories(Hal
@@ -39,4 +40,5 @@ target_include_directories(Hal
 
     ${CMAKE_CURRENT_SOURCE_DIR}/CMSIS/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/CMSIS/Device/ST/STM32G4xx/Include
+    ${CMAKE_CURRENT_SOURCE_DIR}/Stm32Nvm
 )

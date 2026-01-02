@@ -9,7 +9,7 @@
 
 #include "stm32g4xx_ll_spi.h"
 #include "BspSpiDispIli9341.h"
-
+#include "Stm32Nvm.h"
 
 
 uint32_t  start_time;
@@ -56,6 +56,41 @@ GuiColor888  console_colors[16] =
   [15] = {255, 255, 255},
 };
 
+static void tetsNvmApi(void)
+{
+#define MEM_ADDRESS    (NVM_START_ADDRESS + 63 * 2048)
+#define TEXT_ERROR     "NVM Error"
+#define TEXT_INFO      "Power on cnt:"  // 13 () - 1 + 2
+    guiSetFont(GUI_FONT_SIZE_24_mono);
+    guiSetCursor(20, 110);
+    guiSetTextColor((GuiColor888){0U, 0U , 0U}, (GuiColor888){255U, 0U, 255U});
+
+    size_t nvm_str_size = strnlen((const char *)MEM_ADDRESS, 32);
+    if (nvm_str_size < 32) {
+        guiAddTextN((const char *)MEM_ADDRESS, nvm_str_size);
+    } else {
+        guiAddTextN(TEXT_ERROR, sizeof(TEXT_ERROR) - 1);
+    }
+
+    /*
+     * Read and update string
+     */
+    unsigned int cnt = 0;
+    uint8_t str_buff[32+1] = {0};
+    if (nvm_str_size >= (sizeof(TEXT_INFO) - 1 + 2) && nvm_str_size <= (sizeof(TEXT_INFO) - 1 + 5)) {
+      sscanf((char *)MEM_ADDRESS, TEXT_INFO" %u", &cnt);
+      cnt++;
+    }
+    sprintf(str_buff, "%s %u", TEXT_INFO, cnt);
+
+    /*
+     * Write new string to NVM
+     */
+    stm32NvmErase(MEM_ADDRESS);
+    uint32_t rest = (8 - (strlen(str_buff) + 1) % 8) & (8 - 1);
+    stm32NvmWrite(MEM_ADDRESS, str_buff, strlen(str_buff) + 1 +rest);
+}
+
 void screenMgrInit(void)
 {
     portDisplayInit();
@@ -65,7 +100,7 @@ void screenMgrInit(void)
     guiDrawLine((GuiColor888){255U, 0U , 0U}, 50U, 0, 320U, 60U, 60U);
     guiDrawLine((GuiColor888){0U, 255U , 0U}, 50U, 0U, 320U, 120U, 120U);
 
-
+    tetsNvmApi();
 /*
     GuiImg img;
     imgSrcZsyIcon(&img);

@@ -1,6 +1,5 @@
 Project structure
 
-
 Project
  |
  +--App
@@ -38,7 +37,7 @@ Project
  |
  +--BSP
  |   |
- |   +---Bsp|Debug
+ |   +---BspDebug
  |   |    |
  |   |    +---Debug.c
  |   |    |
@@ -68,7 +67,7 @@ Project
  |   |    |
  |   |    +---BspSpiDisplayIli9341.h
  |   |
- |   +---BSP.h  // General BSP definition like a ports, pins, tims and so on
+ |   +---BSP.h  (General BSP definition like a ports, pins, tims and so on)
  |
  +---PortBsp   (Implement bridge between various Project levels, for example:
  |   |          - BspSpiDisplayIli9341 -> MiddlewareDisplay
@@ -77,4 +76,6 @@ Project
  |   |
  |   +---BspGpio
  |
- +---HAL  (SDK and MCU specific code. The BSP layer is utilize files from HAL to implement BSP abstraction )
+ +---HAL  (SDK and MCU specific code. The BSP layer is utilize files from HAL to implement BSP abstraction)
+     |
+     +---Stm32Nvm (Non volatile memory low level driver)
