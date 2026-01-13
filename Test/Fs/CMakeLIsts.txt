@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20.2)
+
+set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_SYSTEM_VERSION 1)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+
+project(FsTest CXX C ASM)    # after this command the variable *CMAKE_PROJECT_NAME* will be aqual to the stmTest, and we can used it as a name of project
+
+add_executable(${CMAKE_PROJECT_NAME} main.c ../../Middleware/Fs/Crc.c)
+
+target_include_directories(${CMAKE_PROJECT_NAME}
+    PUBLIC
+    ../../Middleware/Fs
+)
